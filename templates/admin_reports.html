@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center fw-bold text-primary">📊 Admin Reports</h2>
+
+    <div class="table-responsive">
+        <table class="table align-middle table-bordered table-hover shadow-sm">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th scope="col">Car Details</th>
+                    <th scope="col">Seller</th>
+                    <th scope="col">Interested Buyers</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in report_data %}
+                <tr>
+                    <!-- Car Info -->
+                    <td style="width: 260px;">
+                        <div class="d-flex flex-column align-items-start">
+                            <img src="{{ url_for('static', filename=data.car.image_url.split('static/')[-1]) }}" 
+                                 alt="Car Image" class="img-thumbnail mb-2" style="max-width: 180px;">
+                            <div>
+                                <h6 class="fw-bold mb-1">{{ data.car.full_name }}</h6>
+                                <small class="text-muted">📍 {{ data.car.city }}</small><br>
+                                <small class="text-muted">⛽ {{ data.car.fuel_type }}</small><br>
+                                <small class="fw-semibold text-success">💰 ₹{{ "%.2f"|format(data.car.predicted_price) }}</small>
+                            </div>
+                            <a href="{{ url_for('car_info', car_id=data.car.id) }}" 
+                               class="btn btn-sm btn-outline-info mt-2">
+                                🔎 View Car
+                            </a>
+                        </div>
+                    </td>
+
+                    <!-- Seller Info -->
+                    <td class="text-center">
+                        <p class="fw-semibold">{{ data.car.seller_name }}</p>
+                        <small class="text-muted">{{ data.car.seller_email }}</small>
+                    </td>
+
+                    <!-- Buyers -->
+                    <td>
+                        {% if data.buyers %}
+                            <ul class="list-unstyled mb-0">
+                                {% for buyer in data.buyers %}
+                                <li>👤 <b>{{ buyer.name }}</b> <br>
+                                    <small class="text-muted">{{ buyer.email }}</small>
+                                </li>
+                                <hr class="my-1">
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted fst-italic">No buyers yet</p>
+                        {% endif %}
+                    </td>
+
+                    <!-- Status -->
+                    <td class="text-center">
+                        {% if data.car.is_sold %}
+                            <span class="badge bg-danger p-2">SOLD</span>
+                        {% else %}
+                            <span class="badge bg-success p-2">AVAILABLE</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Toggle Action -->
+                    <td class="text-center">
+                        <form method="POST" action="{{ url_for('toggle_sold', car_id=data.car.id) }}">
+                            <button type="submit" 
+                                    class="btn {% if data.car.is_sold %}btn-warning{% else %}btn-primary{% endif %} btn-sm px-3">
+                                {% if data.car.is_sold %}✔ Mark Available{% else %}❌ Mark Sold{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

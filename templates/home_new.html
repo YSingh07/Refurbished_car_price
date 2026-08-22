@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container py-5">
+
+    <!-- Welcome Message -->
+    {% if current_user.is_authenticated %}
+        <div class="alert alert-info shadow-sm rounded-pill text-center fw-semibold">
+            👋 Welcome back, <b>{{ current_user.username }}</b>!
+        </div>
+    {% else %}
+        <div class="alert alert-secondary shadow-sm rounded-pill text-center">
+            🚀 Welcome Guest! Please <a href="{{ url_for('login') }}" class="fw-bold text-primary">Login</a> or 
+            <a href="{{ url_for('register') }}" class="fw-bold text-success">Register</a>.
+        </div>
+    {% endif %}
+
+    <!-- Hero Section -->
+    <div class="text-center mb-5 p-5 rounded-4 shadow-lg hero-section">
+        <h1 class="fw-bold text-white display-4">🚘 Car Resale Platform</h1>
+        <p class="lead text-light mb-4">
+            Buy & Sell Refurbished Cars with <span class="fw-bold text-warning">AI-Powered Price Prediction</span>
+        </p>
+        <div>
+            <a href="/buy" class="btn btn-lg btn-success px-4 me-2 shadow-sm hover-btn">🔍 Browse Cars</a>
+            <a href="/sell" class="btn btn-lg btn-primary px-4 shadow-sm hover-btn">📤 Sell Your Car</a>
+        </div>
+    </div>
+
+    <!-- Cars Section -->
+    <div class="bg-light rounded-4 shadow-sm p-4">
+        <h2 class="text-center text-dark fw-bold mb-4">🚗 Featured Cars for Sale</h2>
+        <div class="row g-4">
+            {% for car in cars %}
+            <div class="col-md-4 col-lg-3">
+                <div class="card border-0 shadow-lg h-100 hover-card">
+                    {% if car.image_url %}
+                        <img src="{{ car.image_url }}" 
+                             alt="{{ car.full_name }}" 
+                             class="card-img-top rounded-top" 
+                             style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='car_image/default_car.jpg') }}" 
+                             alt="Default Car" 
+                             class="card-img-top rounded-top" 
+                             style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold text-primary">{{ car.full_name }}</h5>
+                        <h5 class="text-success fw-bold">₹{{ "%.2f"|format(car.predicted_price) }}</h5>
+                        <a href="{{ url_for('car_info', car_id=car.id) }}" 
+                           class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">No cars listed yet. 🚗</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+    /* Hero Section Background */
+    .hero-section {
+        background: linear-gradient(135deg, #007bff, #6610f2);
+        color: white;
+    }
+
+    /* Hover effect for cards */
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 15px;
+    }
+    .hover-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Buttons hover */
+    .hover-btn {
+        transition: all 0.3s ease;
+        border-radius: 30px;
+    }
+    .hover-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+</style>
+{% endblock %}

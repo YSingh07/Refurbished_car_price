@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="card shadow-lg border-0 p-5 text-center" style="max-width: 600px; border-radius: 15px; background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);">
+    
+    <!-- Success Icon -->
+    <div class="mb-3">
+      <span style="font-size: 4rem;">🎉🚗✨</span>
+    </div>
+
+    <!-- Heading -->
+    <h2 class="fw-bold text-success">Car Listed Successfully!</h2>
+    <p class="text-dark mb-4">Your car is now live and available for buyers 🎊</p>
+
+    <!-- Car Info -->
+    <div class="bg-white rounded-4 shadow-sm p-4 text-start mb-4">
+      <h5 class="text-primary fw-bold">{{ car.full_name }}</h5>
+      <p><b>📍 City:</b> {{ car.city }}</p>
+      <p><b>👤 Owner:</b> {{ car.owner_type }}</p>
+      <p><b>💺 Seats:</b> {{ car.seats }}</p>
+      <p><b>🛣️ KMs Driven:</b> {{ car.kms_driven }}</p>
+    </div>
+
+    <!-- Actions -->
+    <a href="/" class="btn btn-primary btn-lg w-100 mb-2 shadow-sm">🏠 Back to Home</a>
+    <a href="{{ url_for('sell') }}" class="btn btn-outline-dark btn-lg w-100 shadow-sm">➕ List Another Car</a>
+
+  </div>
+</div>
+{% endblock %}
+

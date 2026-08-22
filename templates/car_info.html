@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-lg border-0 rounded-3 overflow-hidden">
+    <div class="row g-0">
+      <!-- Main Car Image -->
+      <div class="col-md-6">
+        <img src="{{ '/' + car.image_url }}" 
+             class="img-fluid w-100 h-100 object-fit-cover" 
+             alt="{{ car.full_name }}">
+      </div>
+
+      <!-- Car Details -->
+      <div class="col-md-6 p-4">
+        <h2 class="text-primary fw-bold">{{ car.full_name }}</h2>
+        <hr>
+        <p><b>📍 City:</b> {{ car.city }}</p>
+        <p><b>👤 Owner Type:</b> {{ car.owner_type }}</p>
+        <p><b>⛽ Fuel:</b> {{ car.fuel_type }}</p>
+        <p><b>💺 Seats:</b> {{ car.seats }}</p>
+        <p><b>📊 KMs Driven:</b> {{ car.kms_driven }}</p>
+        <p class="fs-5"><b>💰 Predicted Price:</b> 
+          <span class="text-success">₹ {{ "{:,.0f}".format(car.predicted_price) }}</span>
+        </p>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} mt-2">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- Interest Button -->
+        <form method="POST" class="mt-3">
+          <button type="submit" class="btn btn-success w-100 py-2 fs-5">
+            🚗 I'm Interested – Notify Admin & Seller
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- More Images Section -->
+  {% if car.image1 or car.image2 or car.image3 or car.image4 %}
+  <div class="card shadow-sm mt-4 border-0">
+    <div class="card-body">
+      <h4 class="fw-bold text-secondary mb-3">📸 More Images</h4>
+      <div class="row g-3">
+        {% if car.image1 %}
+          <div class="col-6 col-md-3">
+            <img src="{{ url_for('static', filename='uploads/' + car.image1) }}" 
+                 class="img-fluid rounded shadow-sm border" 
+                 alt="Car Image 1">
+          </div>
+        {% endif %}
+        {% if car.image2 %}
+          <div class="col-6 col-md-3">
+            <img src="{{ url_for('static', filename='uploads/' + car.image2) }}" 
+                 class="img-fluid rounded shadow-sm border" 
+                 alt="Car Image 2">
+          </div>
+        {% endif %}
+        {% if car.image3 %}
+          <div class="col-6 col-md-3">
+            <img src="{{ url_for('static', filename='uploads/' + car.image3) }}" 
+                 class="img-fluid rounded shadow-sm border" 
+                 alt="Car Image 3">
+          </div>
+        {% endif %}
+        {% if car.image4 %}
+          <div class="col-6 col-md-3">
+            <img src="{{ url_for('static', filename='uploads/' + car.image4) }}" 
+                 class="img-fluid rounded shadow-sm border" 
+                 alt="Car Image 4">
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

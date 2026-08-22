@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center bg-light" style="min-height: 100vh;">
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 400px;">
+    <!-- Logo / Icon -->
+    <div class="text-center mb-3">
+      <div class="bg-success text-white rounded-circle d-flex justify-content-center align-items-center mx-auto" 
+           style="width: 60px; height: 60px; font-size: 28px; font-weight: bold;">
+        🔑
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-center text-dark fw-bold mb-3">Welcome Back</h3>
+    <p class="text-center text-muted mb-4">Login to continue to your account</p>
+
+    <!-- Login Form -->
+    <form method="POST" action="{{ url_for('login') }}">
+      
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" class="form-control form-control-lg rounded-3" 
+               name="email" placeholder="Enter your email" required>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control form-control-lg rounded-3" 
+               name="password" placeholder="Enter password" required>
+      </div>
+
+      <!-- Forgot Password -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" value="" id="rememberMe">
+          <label class="form-check-label" for="rememberMe">Remember me</label>
+        </div>
+        <a href="#" class="text-decoration-none text-success small">Forgot Password?</a>
+      </div>
+
+      <!-- Login Button -->
+      <button type="submit" class="btn btn-success w-100 py-2 rounded-3 fw-semibold">
+        Login
+      </button>
+    </form>
+
+    <!-- Register Redirect -->
+    <p class="text-center mt-4 mb-0">
+      Don’t have an account? 
+      <a href="{{ url_for('register') }}" class="text-success fw-semibold text-decoration-none">Register here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

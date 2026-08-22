@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">🚗 Explore Available Cars</h1>
+        <p class="text-muted">Browse cars with smart filters & AI-powered price predictions</p>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="card shadow-sm border-0 mb-5 rounded-3">
+        <div class="card-body">
+            <form method="get" action="{{ url_for('buy') }}">
+                <div class="row g-3 align-items-center">
+
+                    <!-- Search Bar -->
+                    <div class="col-md-4">
+                        <input type="text" name="search" class="form-control"
+                               placeholder="🔍 Search by name, city, fuel type..."
+                               value="{{ request.args.get('search', '') }}">
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="col-md-3">
+                        <input type="number" name="min_price" class="form-control" placeholder="💰 Min Price"
+                               value="{{ request.args.get('min_price', '') }}">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" name="max_price" class="form-control" placeholder="💰 Max Price"
+                               value="{{ request.args.get('max_price', '') }}">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-success fw-bold">
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cars Section -->
+    <div class="row">
+        {% for car in cars %}
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 mb-4 car-card">
+                
+                <!-- Car Image -->
+                {% if car.image_url %}
+                <img src="{{ url_for('static', filename=car.image_url.split('static/')[-1]) }}"
+                     alt="{{ car.full_name }}" class="card-img-top"
+                     style="height:220px; object-fit:cover; border-top-left-radius:12px; border-top-right-radius:12px;">
+                {% else %}
+                <img src="{{ url_for('static', filename='car_image/default_car.jpg') }}"
+                     alt="Default Car" class="card-img-top"
+                     style="height:220px; object-fit:cover; border-top-left-radius:12px; border-top-right-radius:12px;">
+                {% endif %}
+
+                <!-- Car Details -->
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold text-dark mb-2">{{ car.full_name }}</h5>
+                    <p class="text-muted small mb-2">📍 {{ car.city }} | ⛽ {{ car.fuel_type }}</p>
+                    <h4 class="text-success fw-bold mb-3">₹{{ "%.2f"|format(car.predicted_price) }}</h4>
+                    <a href="{{ url_for('car_info', car_id=car.id) }}" class="btn btn-outline-primary btn-sm px-4">
+                        🔎 View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <h5 class="text-muted fst-italic">⚠ No cars found with given filters.</h5>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Hover Effect -->
+<style>
+    .car-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 12px;
+    }
+    .car-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+</style>
+
+{% endblock %}

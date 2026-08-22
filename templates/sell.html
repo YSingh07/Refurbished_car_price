@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">🚘 Sell Your Car</h1>
+        <p class="text-muted">Fill out the details below and let AI predict your car’s best price</p>
+    </div>
+
+    <!-- Sell Form Card -->
+    <form id="sellForm" method="POST" action="/sell" enctype="multipart/form-data"
+          class="card shadow-lg p-4 border-0 rounded-3 bg-light">
+        
+        <h4 class="fw-bold text-dark mb-4">📋 Car Information</h4>
+        <div class="row g-4">
+
+            <!-- Car Name -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Car Name</label>
+                <select class="form-select" name="full_name" required>
+                    <option value="" disabled selected>Select</option>
+                    {% for name in full_name_options %}
+                        <option value="{{ name }}">{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- KMs Driven -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">KMs Driven</label>
+                <input type="number" class="form-control" name="kms_driven" required placeholder="Enter distance in kms">
+            </div>
+
+            <!-- Engine Capacity -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Engine Capacity</label>
+                <select class="form-select" name="engine_capacity" required>
+                    <option value="" disabled selected>Select Engine Capacity</option>
+                    {% for cap in engine_cap_options %}
+                        <option value="{{ cap }}">{{ cap }} L</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Owner Type -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Owner Type</label>
+                <select class="form-select" name="owner_type" required>
+                    {% for owner in owner_options %}
+                        <option value="{{ owner }}">{{ owner }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- City -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">City</label>
+                <select class="form-select" name="city" required>
+                    {% for city in city_options %}
+                        <option value="{{ city }}">{{ city }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Fuel -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Fuel Type</label>
+                <select class="form-select" name="fuel_type" required>
+                    {% for fuel in fuel_options %}
+                        <option value="{{ fuel }}">{{ fuel }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Seats -->
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Seats</label>
+                <select class="form-select" name="seats" required>
+                    {% for seat in [2,4,5,6,7,8] %}
+                        <option value="{{ seat }}">{{ seat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <hr class="my-5">
+        <h4 class="fw-bold text-dark mb-4">📸 Upload Car Images</h4>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Main Car Image</label>
+                <input type="file" class="form-control" name="image_file" accept="image/*" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Front View</label>
+                <input type="file" class="form-control" name="image1" accept="image/*" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Back View</label>
+                <input type="file" class="form-control" name="image2" accept="image/*" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Left Side</label>
+                <input type="file" class="form-control" name="image3" accept="image/*" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Right Side</label>
+                <input type="file" class="form-control" name="image4" accept="image/*" required>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex justify-content-between mt-5">
+            <button type="button" id="predictBtn" class="btn btn-outline-primary w-50 me-3 fw-bold">
+                🤖 Predict Price
+            </button>
+            <button type="submit" name="action" value="save" class="btn btn-success w-50 ms-3 fw-bold">
+                💾 Save Car
+            </button>
+        </div>
+
+        <!-- Prediction Result -->
+        {% if prediction_text %}
+            <div class="alert alert-info text-center mt-4">{{ prediction_text }}</div>
+        {% endif %}
+    </form>
+</div>
+
+<!-- Small Script -->
+<script>
+document.getElementById("predictBtn").addEventListener("click", async function() {
+    let form = document.getElementById("sellForm");
+    let formData = new FormData(form);
+    formData.append("action", "predict");
+
+    let response = await fetch("/sell", { method: "POST", body: formData });
+    let text = await response.text();
+    let parser = new DOMParser();
+    let htmlDoc = parser.parseFromString(text, "text/html");
+    let alertDiv = htmlDoc.querySelector(".alert");
+    if (alertDiv) {
+        let oldAlert = document.querySelector(".alert");
+        if (oldAlert) oldAlert.remove();
+        form.insertAdjacentElement("beforeend", alertDiv);
+    }
+});
+</script>
+
+{% endblock %}
