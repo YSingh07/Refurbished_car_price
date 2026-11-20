@@ -5,6 +5,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import r2_score, mean_squared_error
 import joblib
 import re
+import matplotlib.pyplot as plt
 import numpy as np
 
 # Load dataset
@@ -41,7 +42,10 @@ def clean_price(price):
 df["resale_price"] = df["resale_price"].apply(clean_price)
 
 # Keep only the required columns
-selected_columns = ['full_name', 'engine_capacity', 'kms_driven',
+#selected_columns = ['full_name', 'engine_capacity', 'kms_driven','mileage'
+#                    ,'fuel_type', 'resale_price']
+
+selected_columns = ['full_name', 'engine_capacity', 'kms_driven','mileage',
                     'owner_type', 'city', 'fuel_type', 'seats', 'resale_price']
 df = df[selected_columns]
 
@@ -73,6 +77,31 @@ model.fit(X_train, y_train)
 y_pred = model.predict(X_test)
 r2 = r2_score(y_test, y_pred)
 rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+
+fig,ax=plt.subplots(3,2)
+
+ax[0,0].plot(X_test['kms_driven'], y_test, label='Actual', alpha=0.5, color='red')
+ax[0,0].scatter(X_train['kms_driven'], y_train, color='blue', label='driven_km', alpha=0.5)
+ax[0,0].set_xlabel('Kilometers Driven')
+ax[0,0].set_ylabel('Resale Price')
+ax[0,0].set_title('Training Data: Kms Driven vs Resale Price')
+
+
+ax[0,1].plot(X_test['engine_capacity'], y_test, label='Actual', alpha=0.5, color='red')
+ax[0,1].scatter(X_train['engine_capacity'], y_train, color='green', label='engine_capacity', alpha=0.5)
+ax[0,1].set_xlabel('Engine Capacity')
+ax[0,1].set_ylabel('Resale Price')
+ax[0,1].set_title('Training Data: Engine Capacity vs Resale Price')
+
+ax[1,0].plot(X_test['mileage'], y_test, label='Actual', alpha=0.5, color='red')
+ax[1,0].scatter(X_test['mileage'], y_test, color='blue', label='mileage', alpha=0.5)
+ax[1,0].set_xlabel('mileage')
+ax[1,0].set_ylabel('Resale Price')
+ax[1,0].set_title('Test Data: Mileage vs Resale Price')
+
+
+plt.tight_layout()
+plt.show()
 
 print(f"📊 Model Accuracy (R²): {r2:.4f}")
 print(f"📉 RMSE (₹): {rmse:.2f}")

@@ -12,17 +12,36 @@ from flask_mail import Mail, Message
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime  # <-- ADD THIS
 from sqlalchemy.exc import IntegrityError
+from dotenv import load_dotenv
+
+from sqlalchemy.engine import URL
+
+
 
 
 # ----------------- Flask App -----------------
 app = Flask(__name__)
-app.config['SECRET_KEY'] = "supersecretkey123"  # Needed for sessions
+
+load_dotenv()
+
+
+app.config['SECRET_KEY'] = os.getenv("SECRET_KEY")  # Needed for sessions
 
 # ----------------- Database Config -----------------
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    "mssql+pyodbc://sa:123Aa%40456@DESKTOP-H2BHSDD\\MSSQLSERVER_2/car_sale"
-    "?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes&Encrypt=no"
+
+connection_string = (
+    "DRIVER={ODBC Driver 17 for SQL Server};"
+    "SERVER=DESKTOP-H2BHSDD\\MSSQLSERVER_2;"
+    "DATABASE=car_sale;"
+    "Trusted_Connection=yes;"
+    "TrustServerCertificate=yes;"
 )
+database_url = URL.create(
+    "mssql+pyodbc",
+    query={"odbc_connect": connection_string}
+)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)

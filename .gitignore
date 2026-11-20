@@ -1,1 +1,3 @@
 model/car_price_model.pkl
+model/*.pkl
+.env
